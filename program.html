@@ -124,7 +124,7 @@ class Component extends DCLogic {
     const plist = (sess === 'A' ? programs.slice(0, 10) : programs.slice(10)).map((name, i) => {
       const code = sess + (i + 1), isOpen = !!opens[code];
       const dt = DETAILS[code] || {};
-      return { code, name, poster: 'posters/' + code + '.jpg', desc: dt.desc || '', room: dt.room || '', roomFull: dt.room || '調整中', items: dt.items || '', wear: dt.wear || '', note: dt.note || '', allergy: dt.allergy || '', hasItems: !!dt.items, hasWear: !!dt.wear, hasNote: !!dt.note, hasAllergy: !!dt.allergy, isOpen, notOpen: !isOpen, delay: (0.04 * i).toFixed(2), toggle: () => self.setState({ opens: Object.assign({}, opens, { [code]: !isOpen }) }) };
+      return { code, name, poster: code + '.jpg', desc: dt.desc || '', room: dt.room || '', roomFull: dt.room || '調整中', items: dt.items || '', wear: dt.wear || '', note: dt.note || '', allergy: dt.allergy || '', hasItems: !!dt.items, hasWear: !!dt.wear, hasNote: !!dt.note, hasAllergy: !!dt.allergy, isOpen, notOpen: !isOpen, delay: (0.04 * i).toFixed(2), toggle: () => self.setState({ opens: Object.assign({}, opens, { [code]: !isOpen }) }) };
     });
     return {
       sess, plist,
