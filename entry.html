@@ -110,9 +110,9 @@ class Component extends DCLogic {
     const cards = parts.filter((c) => c !== 'JH').map((c, i) => {
       const sess = c[0], n = Number(c.slice(1)) - 1;
       const name = (sess === 'A' ? A : B)[n] || c;
-      const time = sess === 'B' ? '9:05 – 10:35' : (jh ? '13:50 – 15:20' : '10:50 – 12:20');
+      const time = sess === 'B' ? '10:50 – 12:20' : (jh ? '13:50 – 15:20' : '9:05 – 10:35');
       return { sess, code: c, name, time, room: ROOMS[c] || '調整中', delay: (0.25 + i * 0.18).toFixed(2), bg: i === 0 ? '#C1272D' : '#1C1A17', ink: i === 0 ? '#FFFFFF' : '#EFEBE2' };
-    }).sort((a, b) => (a.sess === 'B' ? -1 : 1) - (b.sess === 'B' ? -1 : 1));
+    }).sort((a, b) => (a.sess === 'A' ? -1 : 1) - (b.sess === 'A' ? -1 : 1));
     cards.forEach((c, i) => { c.delay = (0.25 + i * 0.18).toFixed(2); c.bg = i === 0 ? '#C1272D' : '#1C1A17'; c.ink = i === 0 ? '#FFFFFF' : '#EFEBE2'; });
     return {
       val: st.val || '',
