@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GL FESTA 2027 お知らせ</title>
+<title>GL FESTA 2026 お知らせ</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&amp;family=Shippori+Mincho+B1:wght@500;800&amp;family=Zen+Kaku+Gothic+New:wght@500;700&amp;display=swap">
 <style>
 body{margin:0;background:#EFEBE2}
@@ -54,7 +54,7 @@ a{color:inherit}a:hover{opacity:.7}
 </main>
 
 <footer style="background: #1C1A17; color: #EFEBE2; padding: 40px 6vw; text-align: center">
-<span style="font-family: 'Cinzel', serif; font-weight: 700; font-size: 20px; letter-spacing: .1em">GL FESTA 2027</span>
+<span style="font-family: 'Cinzel', serif; font-weight: 700; font-size: 20px; letter-spacing: .1em">GL FESTA 2026</span>
 </footer>
 </div>
 </template>
@@ -64,8 +64,10 @@ class Component extends DCLogic {
     const self = this;
     // お知らせ（新しいものを上に。href は無くてもよい）。トップページ（index.html）にも同じ一覧があるので、両方そろえて更新する。
     const NEWS = [
+      { date: '2026.12.15', tag: 'お知らせ', text: '参加企画の確認ページを公開しました（学年・クラス・番号で検索できます）', href: 'entry.html' },
+      { date: '2026.12.15', tag: 'お知らせ', text: '副実行委員長あいさつを掲載しました' },
       { date: '2026.11.30', tag: '企画', text: '全20企画の紹介と教室を掲載しました', href: 'program.html' },
-      { date: '2026.11.30', tag: 'お知らせ', text: 'GLフェスタ2027の公式サイトを公開しました' },
+      { date: '2026.11.30', tag: 'お知らせ', text: 'GLフェスタ2026の公式サイトを公開しました' },
       { date: '2026.11.30', tag: 'お知らせ', text: '開催日は2027年2月3日（水）です' }
     ];
     const newsRows = (list) => list.map((n, i) => ({ date: n.date, tag: n.tag, text: n.text, href: n.href || '', hasLink: !!n.href, noLink: !n.href, hot: n.tag === '重要' ? '#C1272D' : 'inherit', delay: (0.25 + 0.1 * i).toFixed(2) }));
