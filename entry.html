@@ -42,7 +42,7 @@ a{color:inherit}a:hover{opacity:.7}
 <div style="display: flex; flex-direction: column; gap: 14px; animation: inUp .9s cubic-bezier(.2,.7,.2,1) both">
 <span style="font-family: 'Cinzel', serif; font-size: 13px; font-weight: 700; letter-spacing: .3em; color: #C1272D">MY PROGRAM</span>
 <h1 style="margin: 0; font-family: 'Shippori Mincho B1', serif; font-weight: 800; font-size: clamp(34px, 5vw, 60px)">あなたの参加企画</h1>
-<sc-if value="{{isOpen}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 14px; line-height: 2">学年・クラス・番号の4桁を入力（例：1607）<br><span style="font-size: 12px; opacity: .75">中学生は先頭に J を付けてください（例：J2105）</span></p></sc-if>
+<sc-if value="{{isOpen}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; font-size: 14px; line-height: 2">学年・クラス・番号の4桁を入力（例：1999）<br><span style="font-size: 12px; opacity: .75">中学生は先頭に J を付けてください（例：J1999）</span></p></sc-if>
 </div>
 
 <sc-if value="{{isClosed}}" hint-placeholder-val="{{ false }}">
@@ -56,7 +56,7 @@ a{color:inherit}a:hover{opacity:.7}
 <sc-if value="{{notFound}}" hint-placeholder-val="{{ true }}">
 <form onSubmit="{{submit}}" autocomplete="on" style="display: flex; flex-direction: column; gap: 14px; animation: inUp .9s .15s cubic-bezier(.2,.7,.2,1) both">
 <div style="display: flex; align-items: flex-end; gap: 16px; animation: {{shake}}">
-<input id="gl-id" class="fld" name="glfesta-student-id" type="text" autocomplete="on" value="{{val}}" onChange="{{onVal}}" placeholder="例：1607" aria-label="学年・クラス・番号" inputmode="text" autocapitalize="characters" spellcheck="false">
+<input id="gl-id" class="fld" name="glfesta-student-id" type="text" autocomplete="on" value="{{val}}" onChange="{{onVal}}" placeholder="例：1999" aria-label="学年・クラス・番号" inputmode="text" autocapitalize="characters" spellcheck="false">
 <button class="btn" type="submit" style="flex: none; min-height: 56px; padding: 0 30px; background: #C1272D; border: 0; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 700; letter-spacing: .06em; cursor: pointer">確認する</button>
 </div>
 <sc-if value="{{miss}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: 13px; font-weight: 700; color: #A11F24">見つかりませんでした。学年・クラス・番号の4桁をもう一度確かめてください。</p></sc-if>
@@ -76,7 +76,7 @@ a{color:inherit}a:hover{opacity:.7}
 <div style="display: flex; flex-direction: column; gap: 8px">
 <span style="font-size: 13px; font-weight: 700; letter-spacing: .06em">セッション{{c.sess}}　{{c.time}}</span>
 <span style="font-family: 'Shippori Mincho B1', serif; font-weight: 800; font-size: clamp(20px, 2.4vw, 28px); line-height: 1.4">{{c.name}}</span>
-<span style="font-size: 12px; opacity: .85">{{c.meta}}</span>
+<div class="room" style="display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; align-self: flex-start; margin-top: 6px; padding: 10px 16px; background: {{c.ink}}; color: {{c.bg}}"><span style="font-size: 13px; font-weight: 800; letter-spacing: .1em">{{c.placeLabel}}</span><span style="font-family: 'Shippori Mincho B1', serif; font-size: clamp(24px, 3.2vw, 34px); font-weight: 800; line-height: 1.2">{{c.room}}</span></div><span style="font-size: 12px; opacity: .8">{{c.codeLine}}</span>
 <sc-if value="{{c.isStaff}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 6px"><span style="padding: 5px 12px; background: {{c.ink}}; color: {{c.bg}}; font-size: 13px; font-weight: 800; letter-spacing: .04em">あなたは{{c.role}}です</span><span style="font-size: 14px; font-weight: 700">参加者 {{c.np}}人　／　運営 {{c.ns}}人</span></div></sc-if>
 </div>
 </div>
@@ -88,7 +88,7 @@ a{color:inherit}a:hover{opacity:.7}
 </div>
 </sc-for>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 8px; animation: inUp .7s .6s both">
-<a onClick="{{markBack}}" href="index.html" style="font-size: 13px; font-weight: 700; text-decoration: none; border-bottom: 1px solid currentColor; padding: 10px 0 4px">当日のスケジュールを見る →</a>
+<a onClick="{{markBack}}" href="index.html#schedule" style="font-size: 13px; font-weight: 700; text-decoration: none; border-bottom: 1px solid currentColor; padding: 10px 0 4px">当日のスケジュールを見る →</a>
 <button type="button" onClick="{{reset}}" style="min-height: 44px; padding: 0 20px; background: transparent; border: 1px solid #1C1A17; color: #1C1A17; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">別の番号で確認する</button>
 </div>
 </div>
@@ -140,7 +140,7 @@ class Component extends DCLogic {
       const sp = raw.length === 2 ? ROLES[raw.charAt(1)] : null;
       if (sp) {
         const rows = sp.rows.map((r) => row(r[0], r[1]));
-        return Object.assign(base, { code: '', name: sp.name, room: sp.room, meta: '場所：' + sp.room, rows, hasInfo: true });
+        return Object.assign(base, { code: '', name: sp.name, room: sp.room, placeLabel: '場所', codeLine: '', rows, hasInfo: true });
       }
       const m = raw.match(/^([AB]\d+)([CS]?)$/) || [];
       const code = m[1] || '', role = m[2] || '';
@@ -153,7 +153,7 @@ class Component extends DCLogic {
       return Object.assign(base, {
         code: code || '—', name: code ? ((sess === 'A' ? A : B)[Number(code.slice(1)) - 1] || code) : '調整中（運営に確認してください）',
         room: code ? (d.room || '調整中') : '—',
-        meta: code ? code + '　｜　教室：' + (d.room || '調整中') : '運営に確認してください',
+        placeLabel: '教室', codeLine: code ? '企画番号 ' + code : '',
         isStaff: !!role, role: role === 'C' ? 'この企画のチーフ' : 'この企画のスタッフ', np: n.p || 0, ns: n.s || 0,
         rows, hasInfo: rows.length > 0
       });
